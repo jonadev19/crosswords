@@ -1,0 +1,211 @@
+-- Borra datos anteriores para evitar duplicados
+DELETE FROM public.words;
+DELETE FROM public.categories;
+
+-- Reinicia la secuencia de los IDs para que comiencen en 1 de nuevo
+ALTER SEQUENCE public.categories_id_seq RESTART WITH 1;
+ALTER SEQUENCE public.words_id_seq RESTART WITH 1;
+
+-- Inserta las categorías
+INSERT INTO public.categories (name) VALUES
+('Animales'),   -- ID: 1
+('Países'),     -- ID: 2
+('Tecnología'), -- ID: 3
+('Comida'),     -- ID: 4
+('Espacio'),    -- ID: 5
+('Historia');   -- ID: 6
+
+-- Inserta las palabras para cada categoría
+-- Animales (category_id: 1)
+INSERT INTO public.words (word, category_id) VALUES
+('hipopotamo', 1), ('rinoceronte', 1), ('gorila', 1), ('chimpance', 1), ('lobo', 1),
+('zorro', 1), ('ciervo', 1), ('venado', 1), ('liebre', 1), ('ardilla', 1),
+('raton', 1), ('rata', 1), ('hamster', 1), ('cobaya', 1), ('oveja', 1),
+('cabra', 1), ('gallina', 1), ('gallo', 1), ('pato', 1), ('ganso', 1),
+('pavo', 1), ('buho', 1), ('aguila', 1), ('halcon', 1), ('loro', 1),
+('guacamayo', 1), ('periquito', 1), ('canario', 1), ('pinzon', 1), ('gorrion', 1),
+('paloma', 1), ('cuervo', 1), ('urraca', 1), ('cisne', 1), ('flamenco', 1),
+('pelicano', 1), ('gaviota', 1), ('pinguino', 1), ('avestruz', 1), ('emu', 1),
+('kiwi', 1), ('condor', 1), ('buitre', 1), ('cocodrilo', 1), ('caiman', 1),
+('tortuga', 1), ('lagarto', 1), ('iguana', 1), ('camaleon', 1), ('gecko', 1),
+('rana', 1), ('sapo', 1), ('salamandra', 1), ('triton', 1), ('tiburon', 1),
+('ballena', 1), ('delfin', 1), ('orca', 1), ('foca', 1), ('leon marino', 1),
+('morsa', 1), ('nutria', 1), ('castor', 1), ('tejon', 1), ('comadreja', 1),
+('armiño', 1), ('huron', 1), ('mapache', 1), ('panda', 1), ('koala', 1),
+('canguro', 1), ('wallaby', 1), ('ornitorrinco', 1), ('equidna', 1), ('murcielago', 1),
+('erizo', 1), ('topo', 1), ('musaraña', 1), ('perezoso', 1), ('armadillo', 1),
+('oso hormiguero', 1), ('tapir', 1), ('jabali', 1), ('bufalo', 1), ('bisonte', 1),
+('yak', 1), ('camello', 1), ('dromedario', 1), ('llama', 1), ('alpaca', 1),
+('vicuña', 1), ('guanaco', 1), ('antilope', 1), ('gacela', 1), ('ñu', 1),
+('impala', 1), ('okapi', 1), ('leopardo', 1), ('guepardo', 1), ('puma', 1),
+('jaguar', 1), ('pantera', 1), ('lince', 1), ('serval', 1), ('caracal', 1),
+('mangosta', 1), ('suricata', 1), ('hiena', 1), ('babuino', 1), ('macaco', 1),
+('orangutan', 1), ('gibon', 1), ('lemur', 1), ('ayeaye', 1), ('tarsio', 1),
+('colibri', 1), ('martin pescador', 1), ('tucan', 1), ('pavo real', 1), ('faisan', 1),
+('codorniz', 1), ('perdiz', 1), ('garza', 1), ('cigueña', 1), ('grulla', 1),
+('ibis', 1), ('espatula', 1), ('albatros', 1), ('petrel', 1), ('frailecillo', 1),
+('cormoran', 1), ('buho nival', 1), ('aguila calva', 1), ('cernicalo', 1), ('quebrantahuesos', 1),
+('dragon de komodo', 1), ('gila', 1), ('monstruo de gila', 1), ('basilisco', 1), ('ajolote', 1),
+('anguila', 1), ('salmon', 1), ('trucha', 1), ('bacalao', 1), ('atun', 1),
+('sardina', 1), ('caballa', 1), ('lenguado', 1), ('rodaballo', 1), ('pulpo', 1),
+('calamar', 1), ('sepia', 1), ('medusa', 1), ('estrella de mar', 1), ('erizo de mar', 1),
+('cangrejo', 1), ('langosta', 1), ('camaron', 1), ('caracol', 1), ('babosa', 1),
+('ostra', 1), ('mejillon', 1), ('almeja', 1), ('abeja', 1), ('hormiga', 1),
+('mariposa', 1), ('polilla', 1), ('escarabajo', 1), ('mariquita', 1), ('libelula', 1),
+('saltamontes', 1), ('grillo', 1), ('mosca', 1), ('mosquito', 1), ('araña', 1),
+('escorpion', 1), ('ciempies', 1), ('milpies', 1), ('lombriz', 1), ('sanguijuela', 1),
+('gusano', 1), ('planaria', 1), ('esponja', 1), ('coral', 1), ('anemona', 1),
+('hidra', 1);
+
+-- Países (category_id: 2)
+INSERT INTO public.words (word, category_id) VALUES
+('argelia', 2), ('angola', 2), ('benin', 2), ('botsuana', 2), ('burkina faso', 2),
+('burundi', 2), ('cabo verde', 2), ('camerun', 2), ('chad', 2), ('comoras', 2),
+('congo', 2), ('costa de marfil', 2), ('eritrea', 2), ('esuatini', 2), ('etiopia', 2),
+('gabon', 2), ('gambia', 2), ('ghana', 2), ('guinea', 2), ('kenia', 2),
+('lesoto', 2), ('liberia', 2), ('libia', 2), ('madagascar', 2), ('malaui', 2),
+('mali', 2), ('marruecos', 2), ('mauricio', 2), ('mauritania', 2), ('mozambique', 2),
+('namibia', 2), ('niger', 2), ('nigeria', 2), ('ruanda', 2), ('senegal', 2),
+('seychelles', 2), ('sierra leona', 2), ('somalia', 2), ('sudan', 2), ('tanzania', 2),
+('togo', 2), ('tunez', 2), ('uganda', 2), ('yibuti', 2), ('zambia', 2),
+('zimbabue', 2), ('afganistan', 2), ('arabia saudita', 2), ('armenia', 2), ('azerbaiyan', 2),
+('banglades', 2), ('barein', 2), ('birmania', 2), ('brunei', 2), ('butan', 2),
+('camboya', 2), ('catar', 2), ('chipre', 2), ('filipinas', 2), ('georgia', 2),
+('indonesia', 2), ('irak', 2), ('iran', 2), ('israel', 2), ('jordania', 2),
+('kazajistan', 2), ('kirguistan', 2), ('kuwait', 2), ('laos', 2), ('libano', 2),
+('malasia', 2), ('maldivas', 2), ('mongolia', 2), ('nepal', 2), ('oman', 2),
+('pakistan', 2), ('singapur', 2), ('siria', 2), ('tailandia', 2), ('tayikistan', 2),
+('turquia', 2), ('uzbekistan', 2), ('vietnam', 2), ('yemen', 2), ('albania', 2),
+('andorra', 2), ('austria', 2), ('belgica', 2), ('bielorrusia', 2), ('bosnia', 2),
+('bulgaria', 2), ('croacia', 2), ('dinamarca', 2), ('eslovaquia', 2), ('eslovenia', 2),
+('estonia', 2), ('finlandia', 2), ('grecia', 2), ('hungria', 2), ('irlanda', 2),
+('islandia', 2), ('letonia', 2), ('liechtenstein', 2), ('lituania', 2), ('luxemburgo', 2),
+('malta', 2), ('moldavia', 2), ('monaco', 2), ('montenegro', 2), ('noruega', 2),
+('polonia', 2), ('portugal', 2), ('rumania', 2), ('serbia', 2), ('suecia', 2),
+('suiza', 2), ('ucrania', 2), ('canada', 2), ('bahamas', 2), ('barbados', 2),
+('belice', 2), ('bolivia', 2), ('cuba', 2), ('dominica', 2), ('ecuador', 2),
+('granada', 2), ('guatemala', 2), ('guyana', 2), ('haiti', 2), ('honduras', 2),
+('jamaica', 2), ('nicaragua', 2), ('panama', 2), ('paraguay', 2), ('uruguay', 2),
+('venezuela', 2), ('australia', 2), ('fiyi', 2), ('kiribati', 2), ('micronesia', 2),
+('nauru', 2), ('palaos', 2), ('samoa', 2), ('tonga', 2), ('tuvalu', 2),
+('vanuatu', 2), ('kosovo', 2), ('taiwan', 2), ('aruba', 2), ('curazao', 2);
+
+-- Tecnología (category_id: 3)
+INSERT INTO public.words (word, category_id) VALUES
+('ia', 3), ('red neuronal', 3), ('big data', 3), ('cloud', 3), ('saas', 3),
+('paas', 3), ('iaas', 3), ('base de datos', 3), ('sql', 3), ('nosql', 3),
+('blockchain', 3), ('bitcoin', 3), ('ethereum', 3), ('metaverso', 3), ('iot', 3),
+('actuador', 3), ('5g', 3), ('wifi', 3), ('bluetooth', 3), ('latencia', 3),
+('ciberseguridad', 3), ('firewall', 3), ('antivirus', 3), ('malware', 3), ('ransomware', 3),
+('phishing', 3), ('vpn', 3), ('2fa', 3), ('cifrado', 3), ('python', 3),
+('java', 3), ('javascript', 3), ('html', 3), ('css', 3), ('framework', 3),
+('api', 3), ('docker', 3), ('kubernetes', 3), ('devops', 3), ('ci', 3),
+('cd', 3), ('git', 3), ('scrum', 3), ('kanban', 3), ('ux', 3),
+('ui', 3), ('prototipo', 3), ('wireframe', 3), ('qubit', 3), ('robotica', 3),
+('automatizacion', 3), ('dron', 3), ('cpu', 3), ('gpu', 3), ('ram', 3),
+('ssd', 3), ('linux', 3), ('windows', 3), ('macos', 3), ('android', 3),
+('ios', 3), ('url', 3), ('http', 3), ('https', 3), ('dominio', 3),
+('hosting', 3), ('cms', 3), ('wordpress', 3), ('ecommerce', 3), ('seo', 3),
+('sem', 3), ('podcast', 3), ('streaming', 3), ('vod', 3), ('nanotecnologia', 3),
+('biotecnologia', 3), ('genomica', 3), ('telemedicina', 3), ('wearables', 3), ('smartwatch', 3),
+('chatbot', 3), ('pln', 3), ('biometria', 3), ('data lake', 3), ('etl', 3),
+('dashboard', 3), ('bi', 3), ('erp', 3), ('crm', 3), ('fintech', 3),
+('insurtech', 3), ('edtech', 3), ('agrotech', 3), ('govtech', 3), ('lidar', 3),
+('radar', 3), ('gps', 3), ('gis', 3), ('bci', 3), ('neurotecnologia', 3),
+('serverless', 3), ('faas', 3), ('web3', 3), ('nft', 3), ('dao', 3),
+('dapp', 3), ('oraculo', 3), ('sharding', 3), ('sidechain', 3), ('zkp', 3),
+('ia generativa', 3), ('llm', 3), ('transformer', 3), ('gan', 3), ('mlops', 3);
+
+-- Comida (category_id: 4)
+INSERT INTO public.words (word, category_id) VALUES
+('arandano', 4), ('frambuesa', 4), ('cereza', 4), ('melocoton', 4), ('pera', 4),
+('kiwi', 4), ('sandia', 4), ('melon', 4), ('limon', 4), ('lima', 4),
+('aguacate', 4), ('tomate', 4), ('pepino', 4), ('zanahoria', 4), ('patata', 4),
+('cebolla', 4), ('ajo', 4), ('lechuga', 4), ('espinaca', 4), ('brocoli', 4),
+('coliflor', 4), ('pimiento', 4), ('calabacin', 4), ('berenjena', 4), ('champiñon', 4),
+('maiz', 4), ('guisante', 4), ('pasta', 4), ('harina', 4), ('azucar', 4),
+('sal', 4), ('pimienta', 4), ('vinagre', 4), ('mantequilla', 4), ('huevo', 4),
+('cordero', 4), ('salmon', 4), ('atun', 4), ('merluza', 4), ('gamba', 4),
+('calamar', 4), ('mejillon', 4), ('almeja', 4), ('langosta', 4), ('cangrejo', 4),
+('lenteja', 4), ('garbanzo', 4), ('alubia', 4), ('nuez', 4), ('almendra', 4),
+('cacahuete', 4), ('pistacho', 4), ('chocolate', 4), ('helado', 4), ('pastel', 4),
+('galleta', 4), ('caramelo', 4), ('mermelada', 4), ('miel', 4), ('cafe', 4),
+('te', 4), ('zumo', 4), ('agua', 4), ('vino', 4), ('cerveza', 4),
+('sopa', 4), ('ensalada', 4), ('pizza', 4), ('hamburguesa', 4), ('sandwich', 4),
+('tortilla', 4), ('paella', 4), ('sushi', 4), ('tacos', 4), ('burrito', 4),
+('curry', 4), ('ramen', 4), ('fideos', 4), ('albondiga', 4), ('salchicha', 4),
+('bacon', 4), ('jamon', 4), ('chorizo', 4), ('pate', 4), ('mostaza', 4),
+('ketchup', 4), ('mayonesa', 4), ('crema', 4), ('nata', 4), ('tofu', 4),
+('quinoa', 4), ('cuscus', 4), ('avena', 4), ('centeno', 4), ('cebada', 4),
+('mijo', 4), ('amaranto', 4), ('esparrago', 4), ('alcachofa', 4), ('remolacha', 4),
+('rabano', 4), ('apio', 4), ('puerro', 4), ('hinojo', 4), ('calabaza', 4),
+('boniato', 4), ('jengibre', 4), ('curcuma', 4), ('comino', 4), ('cilantro', 4),
+('perejil', 4), ('albahaca', 4), ('oregano', 4), ('romero', 4), ('tomillo', 4),
+('laurel', 4), ('canela', 4), ('vainilla', 4), ('sesamo', 4), ('chia', 4),
+('lino', 4), ('aceituna', 4), ('alcaparra', 4), ('hummus', 4), ('guacamole', 4),
+('wasabi', 4), ('jalea', 4), ('sirope', 4), ('crepe', 4), ('gofre', 4),
+('croissant', 4), ('baguette', 4), ('pretzel', 4), ('bagel', 4), ('muffin', 4),
+('brownie', 4), ('tarta', 4), ('flan', 4), ('pudin', 4), ('gelatina', 4),
+('churro', 4), ('empanada', 4), ('croqueta', 4), ('gazpacho', 4), ('lasaña', 4);
+
+-- Espacio (category_id: 5)
+INSERT INTO public.words (word, category_id) VALUES
+('universo', 5), ('agujero negro', 5), ('supernova', 5), ('big bang', 5), ('año luz', 5),
+('exoplaneta', 5), ('astronauta', 5), ('constelacion', 5), ('via lactea', 5), ('sonda', 5),
+('sistema solar', 5), ('cuerpo celeste', 5), ('apogeo', 5), ('astrofisica', 5), ('atmosfera', 5),
+('aurora', 5), ('binaria', 5), ('bolido', 5), ('brazo espiral', 5), ('campo magnetico', 5),
+('cefeida', 5), ('coma', 5), ('conjuncion', 5), ('corona solar', 5), ('cosmologia', 5),
+('crater', 5), ('cuasar', 5), ('cumulo', 5), ('energia oscura', 5), ('materia oscura', 5),
+('disco de acrecion', 5), ('eclipse', 5), ('ecliptica', 5), ('enana blanca', 5), ('enana roja', 5),
+('equinoccio', 5), ('espectro', 5), ('estacion espacial', 5), ('estrella de neutrones', 5), ('estrella fugaz', 5),
+('expansion', 5), ('filamento', 5), ('fision', 5), ('fusion', 5), ('gigante roja', 5),
+('halo', 5), ('hemisferio', 5), ('hubbl', 5), ('inclinacion', 5), ('jupiter', 5),
+('kepler', 5), ('luminosidad', 5), ('magnetosfera', 5), ('magnitud', 5), ('marte', 5),
+('mercurio', 5), ('meteoro', 5), ('meteoroide', 5), ('nebulosa planetaria', 5), ('neptuno', 5),
+('nova', 5), ('nucleo', 5), ('observatorio', 5), ('onda gravitacional', 5), ('paralaje', 5),
+('parsec', 5), ('perigeo', 5), ('perihelio', 5), ('planeta enano', 5), ('pluton', 5),
+('polo celeste', 5), ('pulsar', 5), ('radiotelescopio', 5), ('reentrada', 5), ('relatividad', 5),
+('retrogradacion', 5), ('rotacion', 5), ('saturno', 5), ('solsticio', 5), ('supercumulo', 5),
+('supergigante', 5), ('terminador', 5), ('tierra', 5), ('transbordador', 5), ('transito', 5),
+('urano', 5), ('velocidad de escape', 5), ('venus', 5), ('viento solar', 5), ('zona de habitabilidad', 5),
+('zodiaco', 5), ('ablacion', 5), ('astrobiologia', 5), ('astrodinamica', 5), ('astrografia', 5),
+('astrolabio', 5), ('astrometria', 5), ('astronave', 5), ('capsula', 5), ('carga util', 5),
+('cielo profundo', 5), ('cosmonauta', 5), ('redshift', 5), ('blueshift', 5), ('efecto doppler', 5),
+('eje de rotacion', 5), ('electromagnetismo', 5), ('elongacion', 5), ('erupcion solar', 5), ('espectroscopia', 5),
+('excentricidad', 5), ('fase lunar', 5), ('foton', 5), ('fotosfera', 5), ('geodesia', 5),
+('geosincronico', 5), ('gigante azul', 5), ('heliopausa', 5), ('heliosfera', 5), ('horizonte de sucesos', 5),
+('inercia', 5), ('ionizacion', 5), ('lente gravitacional', 5), ('libracion', 5), ('limite de roche', 5),
+('mision espacial', 5), ('momento angular', 5), ('nube de oort', 5), ('objeto transneptuniano', 5);
+
+-- Historia (category_id: 6)
+INSERT INTO public.words (word, category_id) VALUES
+('prehistoria', 6), ('paleolitico', 6), ('neolitico', 6), ('mesopotamia', 6), ('sumerios', 6),
+('acadios', 6), ('babilonios', 6), ('asirios', 6), ('atenas', 6), ('esparta', 6),
+('oligarquia', 6), ('helenismo', 6), ('patricios', 6), ('plebeyos', 6), ('consul', 6),
+('senado', 6), ('augusto', 6), ('cristianismo', 6), ('islam', 6), ('califato', 6),
+('cruzadas', 6), ('feudalismo', 6), ('vasallaje', 6), ('siervos', 6), ('monasterios', 6),
+('peste negra', 6), ('reconquista', 6), ('renacimiento', 6), ('humanismo', 6), ('reforma', 6),
+('contrarreforma', 6), ('absolutismo', 6), ('ilustracion', 6), ('racionalismo', 6), ('enciclopedia', 6),
+('newton', 6), ('liberalismo', 6), ('nacionalismo', 6), ('romanticismo', 6), ('proletariado', 6),
+('burguesia', 6), ('marxismo', 6), ('anarquismo', 6), ('imperialismo', 6), ('colonialismo', 6),
+('lenin', 6), ('fascismo', 6), ('nazismo', 6), ('holocausto', 6), ('globalizacion', 6),
+('mercantilismo', 6), ('fisiocracia', 6), ('capitalismo', 6), ('comunismo', 6), ('arqueologia', 6),
+('paleontologia', 6), ('antropologia', 6), ('historiografia', 6), ('cronologia', 6), ('dinastia', 6),
+('monarca', 6), ('emperador', 6), ('rey', 6), ('reina', 6), ('nobleza', 6),
+('clero', 6), ('campesinado', 6), ('esclavitud', 6), ('servidumbre', 6), ('gremio', 6),
+('artesano', 6), ('comerciante', 6), ('exploracion', 6), ('evangelizacion', 6), ('mestizaje', 6),
+('criollos', 6), ('virreinato', 6), ('audiencia', 6), ('cabildo', 6), ('ilustrados', 6),
+('enciclopedistas', 6), ('girondinos', 6), ('directorio', 6), ('consulado', 6), ('cartismo', 6),
+('ludismo', 6), ('sufragismo', 6), ('abolicionismo', 6), ('franquismo', 6), ('apartheid', 6),
+('genocidio', 6), ('jeroglifico', 6), ('acropolis', 6), ('coliseo', 6), ('partenon', 6),
+('esfinge', 6), ('zigurat', 6), ('muralla', 6), ('acueducto', 6), ('legion', 6),
+('gladiador', 6), ('faraon', 6), ('cesar', 6), ('zar', 6), ('sultan', 6),
+('samurai', 6), ('vikingo', 6), ('caballero', 6), ('hoplita', 6), ('escriba', 6),
+('oraculo', 6), ('papiro', 6), ('pergamino', 6), ('codice', 6), ('runas', 6),
+('catapulta', 6), ('trabuco', 6), ('armadura', 6), ('yelmo', 6), ('escudo', 6),
+('lanza', 6), ('hacha', 6), ('arco', 6), ('flecha', 6), ('espada', 6),
+('daga', 6), ('trinchera', 6), ('bunker', 6), ('submarino', 6), ('acorazado', 6),
+('portaaviones', 6), ('zeppelin', 6), ('biplano', 6), ('tanque', 6), ('bayoneta', 6),
+('mosquete', 6), ('arcabuz', 6), ('canon', 6), ('asedio', 6), ('tregua', 6),
+('armisticio', 6), ('tratado', 6), ('alianza', 6), ('federacion', 6), ('confederacion', 6),
+('colonia', 6), ('protectorado', 6), ('mandato', 6), ('metropoli', 6), ('hegemonia', 6);

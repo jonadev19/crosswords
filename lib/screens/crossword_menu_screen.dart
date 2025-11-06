@@ -15,82 +15,68 @@ class CategoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(height: 30),
-
-            // Título
-            const Text(
+            const SizedBox(height: 40),
+            Text(
               "Elige una categoría",
-              style: TextStyle(
-                fontSize: 26,
+              style: theme.textTheme.headlineLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E293B),
               ),
             ),
-            const SizedBox(height: 6),
-
-            // Texto secundario
-            const Text(
+            const SizedBox(height: 8),
+            Text(
               "Selecciona el tema de palabras para jugar",
-              style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurface.withOpacity(0.6),
+              ),
             ),
-
-            const SizedBox(height: 30),
-
-            // Grid de categorías
+            const SizedBox(height: 40),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: GridView.builder(
                   itemCount: categories.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 20,
+                    mainAxisSpacing: 20,
                     childAspectRatio: 1,
                   ),
                   itemBuilder: (context, index) {
                     final item = categories[index];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                CrosswordPuzzleApp(categoryId: item['id'] as int),
-                          ),
-                        );
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.07),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
+                    return Card(
+                      elevation: 4,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CrosswordPuzzleApp(
+                                categoryId: item['id'] as int,
+                              ),
                             ),
-                          ],
-                        ),
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(24),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
                               item["icon"]! as String,
-                              style: const TextStyle(fontSize: 40),
+                              style: const TextStyle(fontSize: 48),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 12),
                             Text(
                               item["label"]! as String,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF1E293B),
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],

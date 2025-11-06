@@ -30,16 +30,19 @@ class CrosswordPuzzleWidget extends ConsumerWidget {
   }
 
   TableViewCell _buildCell(
-      BuildContext context, TableVicinity vicinity, int categoryId) {
+    BuildContext context,
+    TableVicinity vicinity,
+    int categoryId,
+  ) {
     final location = Location.at(vicinity.column, vicinity.row);
 
     return TableViewCell(
       child: Consumer(
         builder: (context, ref, _) {
           final character = ref.watch(
-            puzzleProvider(categoryId).select(
-              (puzzle) => puzzle.crossword.characters[location],
-            ),
+            puzzleProvider(
+              categoryId,
+            ).select((puzzle) => puzzle.crossword.characters[location]),
           );
           final selectedCharacter = ref.watch(
             puzzleProvider(categoryId).select(
@@ -48,7 +51,9 @@ class CrosswordPuzzleWidget extends ConsumerWidget {
             ),
           );
           final alternateWords = ref.watch(
-            puzzleProvider(categoryId).select((puzzle) => puzzle.alternateWords),
+            puzzleProvider(
+              categoryId,
+            ).select((puzzle) => puzzle.alternateWords),
           );
 
           if (character != null) {
@@ -189,19 +194,19 @@ class _WordSelectMenuItem extends ConsumerWidget {
               ),
             ),
           )
-              ? () => notifier.selectWord(
-                    location: location,
-                    word: word,
-                    direction: direction,
-                  )
-              : null,
+          ? () => notifier.selectWord(
+              location: location,
+              word: word,
+              direction: direction,
+            )
+          : null,
       leadingIcon:
           switch (direction) {
             Direction.across => selectedCharacter?.acrossWord?.word == word,
             Direction.down => selectedCharacter?.downWord?.word == word,
           }
-              ? Icon(Icons.radio_button_checked_outlined)
-              : Icon(Icons.radio_button_unchecked_outlined),
+          ? Icon(Icons.radio_button_checked_outlined)
+          : Icon(Icons.radio_button_unchecked_outlined),
       child: Text(word),
     );
   }

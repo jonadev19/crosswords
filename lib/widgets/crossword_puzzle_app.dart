@@ -60,10 +60,7 @@ class CrosswordPuzzleApp extends ConsumerWidget {
 }
 
 class _EagerInitialization extends ConsumerWidget {
-  const _EagerInitialization({
-    required this.child,
-    required this.categoryId,
-  });
+  const _EagerInitialization({required this.child, required this.categoryId});
   final Widget child;
   final int categoryId;
 
@@ -77,19 +74,19 @@ class _EagerInitialization extends ConsumerWidget {
 class _CrosswordPuzzleAppMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => MenuAnchor(
-        menuChildren: [
-          for (final entry in CrosswordSize.values)
-            MenuItemButton(
-              onPressed: () => ref.read(sizeProvider.notifier).setSize(entry),
-              leadingIcon: entry == ref.watch(sizeProvider)
-                  ? Icon(Icons.radio_button_checked_outlined)
-                  : Icon(Icons.radio_button_unchecked_outlined),
-              child: Text(entry.label),
-            ),
-        ],
-        builder: (context, controller, child) => IconButton(
-          onPressed: () => controller.open(),
-          icon: Icon(Icons.settings),
+    menuChildren: [
+      for (final entry in CrosswordSize.values)
+        MenuItemButton(
+          onPressed: () => ref.read(sizeProvider.notifier).setSize(entry),
+          leadingIcon: entry == ref.watch(sizeProvider)
+              ? Icon(Icons.radio_button_checked_outlined)
+              : Icon(Icons.radio_button_unchecked_outlined),
+          child: Text(entry.label),
         ),
-      );
+    ],
+    builder: (context, controller, child) => IconButton(
+      onPressed: () => controller.open(),
+      icon: Icon(Icons.settings),
+    ),
+  );
 }

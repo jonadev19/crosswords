@@ -6,7 +6,7 @@ part of 'providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$wordListHash() => r'25f083b601bff945ae0223cffbc1df2ab156ad55';
+String _$wordListHash() => r'fa2d94035ac20b0095298bb86fdbc13ac52b440b';
 
 /// Copied from Dart SDK
 class _SystemHash {

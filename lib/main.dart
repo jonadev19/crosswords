@@ -28,7 +28,7 @@ void main() async {
         title: 'Crossword Puzzle',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          colorSchemeSeed: Colors.blueGrey,
+          colorSchemeSeed: Colors.deepPurple,
           brightness: Brightness.light,
         ),
         home: CategoryScreen(),

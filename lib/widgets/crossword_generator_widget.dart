@@ -29,7 +29,10 @@ class CrosswordGeneratorWidget extends ConsumerWidget {
   }
 
   TableViewCell _buildCell(
-      BuildContext context, TableVicinity vicinity, int categoryId) {
+    BuildContext context,
+    TableVicinity vicinity,
+    int categoryId,
+  ) {
     final location = Location.at(vicinity.column, vicinity.row);
 
     return TableViewCell(

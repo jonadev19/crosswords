@@ -19,6 +19,7 @@ dependencies:
   two_dimensional_scrollables: ^0.3.7
   supabase_flutter: ^2.10.3
   flutter_dotenv: ^6.0.0
+  connectivity_plus: ^7.0.0
 
 dev_dependencies:
   flutter_test:
@@ -33,5 +34,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/words.txt
+    - assets/animales.txt
+    - assets/paises.txt
+    - assets/tecnologia.txt
+    - assets/comida.txt
+    - assets/espacio.txt
+    - assets/historia.txt
     - .env

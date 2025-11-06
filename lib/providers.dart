@@ -5,9 +5,9 @@
 import 'dart:convert';
 
 import 'package:built_collection/built_collection.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:riverpod/riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -22,21 +22,60 @@ const backgroundWorkerCount = 4;
 @riverpod
 Future<BuiltSet<String>> wordList(WordListRef ref, int categoryId) async {
   final re = RegExp(r'^[a-z]+$');
-  final response = await Supabase.instance.client
-      .from('words')
-      .select('word')
-      .eq('category_id', categoryId);
+  final connectivityResult = await (Connectivity().checkConnectivity());
 
-  final words = List<String>.from(response.map((row) => row['word']));
+  // Mapa de categoryId a nombre de archivo de asset
+  final categoryAssetMap = {
+    1: 'animales.txt',
+    2: 'paises.txt',
+    3: 'tecnologia.txt',
+    4: 'comida.txt',
+    5: 'espacio.txt',
+    6: 'historia.txt',
+  };
 
-  return words
-      .toBuiltSet()
-      .rebuild(
+  Future<BuiltSet<String>> loadFromLocalAsset(int catId) async {
+    final assetName = categoryAssetMap[catId];
+    if (assetName == null) {
+      return BuiltSet<String>();
+    }
+    final wordList = await rootBundle.loadString('assets/$assetName');
+    final words = const LineSplitter().convert(wordList);
+    return words.toBuiltSet().rebuild(
+      (b) => b
+        ..map((word) => word.toLowerCase().trim())
+        ..where((word) => word.length > 2)
+        ..where((word) => re.hasMatch(word)),
+    );
+  }
+
+  if (connectivityResult != ConnectivityResult.none) {
+    try {
+      final response = await Supabase.instance.client
+          .from('words')
+          .select('word')
+          .eq('category_id', categoryId);
+
+      final words = List<String>.from(response.map((row) => row['word']));
+
+      if (words.isEmpty) {
+        return await loadFromLocalAsset(categoryId);
+      }
+
+      return words.toBuiltSet().rebuild(
         (b) => b
           ..map((word) => word.toLowerCase().trim())
           ..where((word) => word.length > 2)
           ..where((word) => re.hasMatch(word)),
       );
+    } catch (e) {
+      // Fallback to local asset if Supabase fails
+      return await loadFromLocalAsset(categoryId);
+    }
+  } else {
+    // Load from local asset if there is no connection
+    return await loadFromLocalAsset(categoryId);
+  }
 }
 
 /// An enumeration for different sizes of [model.Crossword]s.
@@ -127,9 +166,7 @@ class Puzzle extends _$Puzzle {
     }
 
     if (_puzzle.solved && _puzzle.score.endTime == null) {
-      _puzzle = _puzzle.rebuild(
-        (b) => b.score.endTime = DateTime.now(),
-      );
+      _puzzle = _puzzle.rebuild((b) => b.score.endTime = DateTime.now());
     }
 
     return _puzzle;
